@@ -1,0 +1,30 @@
+{"id": "q01", "question": "What share of companies are already using AI to deeply transform their business, for example by creating new products or reinventing core processes?", "report": "deloitte-state-of-ai-2026.pdf", "pages": [4, 11], "answer_contains": ["34%"]}
+{"id": "q02", "question": "Have most companies redesigned jobs around what AI can do?", "report": "deloitte-state-of-ai-2026.pdf", "pages": [5, 13], "answer_contains": ["84%"]}
+{"id": "q03", "question": "How skeptical are non-technical workers about AI: what share would rather not use it unless required, and what share actively distrust and avoid it?", "report": "deloitte-state-of-ai-2026.pdf", "pages": [14], "answer_contains": ["21%", "4%"]}
+{"id": "q04", "question": "How many companies use agentic AI at least moderately today, and how many expect to within two years?", "report": "deloitte-state-of-ai-2026.pdf", "pages": [17, 23], "answer_contains": ["23%", "74%"]}
+{"id": "q05", "question": "What proportion of companies have considered flatter, pod-based or non-hierarchical team structures because of AI?", "report": "deloitte-state-of-ai-2026.pdf", "pages": [13], "answer_contains": ["53%"]}
+{"id": "q06", "question": "How much economic activity did Google's products help provide for American businesses in 2025?", "report": "google-us-economic-impact-2025.pdf", "pages": [3], "answer_contains": ["947 billion"]}
+{"id": "q07", "question": "Roughly how many people did Google employ full-time in the US at the end of 2025?", "report": "google-us-economic-impact-2025.pdf", "pages": [3], "answer_contains": ["100,000"]}
+{"id": "q08", "question": "What was Google's estimated economic impact in Florida?", "report": "google-us-economic-impact-2025.pdf", "pages": [12], "answer_contains": ["58.7 billion"]}
+{"id": "q09", "question": "How much free search advertising did Google.org give California nonprofits in 2025?", "report": "google-us-economic-impact-2025.pdf", "pages": [8], "answer_contains": ["237 million"]}
+{"id": "q10", "question": "How many full-time equivalent US jobs does the YouTube creator ecosystem support?", "report": "google-us-economic-impact-2025.pdf", "pages": [3], "answer_contains": ["490,000"]}
+{"id": "q11", "question": "What share of UK businesses currently use at least one AI technology?", "report": "uk-dsit-ai-adoption-research-2026.pdf", "pages": [6, 13], "answer_contains": ["16%"]}
+{"id": "q12", "question": "Among UK businesses that have adopted AI, what share of their staff use it on average?", "report": "uk-dsit-ai-adoption-research-2026.pdf", "pages": [6, 22], "answer_contains": ["30%"]}
+{"id": "q13", "question": "Which barrier to AI adoption do UK businesses rate as the most significant?", "report": "uk-dsit-ai-adoption-research-2026.pdf", "pages": [7, 35, 36], "answer_contains": ["ethical", "80%"]}
+{"id": "q14", "question": "Has adopting AI increased revenue for UK businesses?", "report": "uk-dsit-ai-adoption-research-2026.pdf", "pages": [8, 43, 44], "answer_contains": ["77%", "12%"]}
+{"id": "q15", "question": "How many businesses were interviewed for the UK AI adoption survey?", "report": "uk-dsit-ai-adoption-research-2026.pdf", "pages": [5, 10], "answer_contains": ["3,500"]}
+{"id": "q16", "question": "What share of US enterprise leaders now use generative AI every day?", "report": "wharton-gbk-ai-adoption-2025.pdf", "pages": [7, 9, 16], "answer_contains": ["46%"]}
+{"id": "q17", "question": "How many business leaders took part in the 2025 Wharton survey?", "report": "wharton-gbk-ai-adoption-2025.pdf", "pages": [6], "answer_contains": ["800"]}
+{"id": "q18", "question": "What share of enterprises formally measure the return on their generative AI investments?", "report": "wharton-gbk-ai-adoption-2025.pdf", "pages": [7, 11], "answer_contains": ["72%"]}
+{"id": "q19", "question": "Do enterprises plan to raise generative AI budgets next year, and how many expect increases of 10% or more?", "report": "wharton-gbk-ai-adoption-2025.pdf", "pages": [7, 11], "answer_contains": ["88%", "62%"]}
+{"id": "q20", "question": "How do vice presidents and managers differ in how fast they think their organisation is adopting generative AI compared with others?", "report": "wharton-gbk-ai-adoption-2025.pdf", "pages": [10, 17], "answer_contains": ["56%", "28%"]}
+{"id": "q21", "question": "How much global private investment went into generative AI in 2024?", "report": "microsoft-new-future-of-work-2025.pdf", "pages": [7], "answer_contains": ["33.9 billion"]}
+{"id": "q22", "question": "By how much did enterprise ChatGPT message volume grow over the past year?", "report": "microsoft-new-future-of-work-2025.pdf", "pages": [7], "answer_contains": ["8x"]}
+{"id": "q23", "question": "Are men or women in the US more likely to use generative AI for work, and by how much?", "report": "microsoft-new-future-of-work-2025.pdf", "pages": [7], "answer_contains": ["29.1%", "23.5%"]}
+{"id": "q24", "question": "How has employment changed for workers aged 22 to 25 in jobs that are highly exposed to AI?", "report": "microsoft-new-future-of-work-2025.pdf", "pages": [20], "answer_contains": ["13%"]}
+{"id": "q25", "question": "How common is low-quality AI-generated 'workslop' among US employees?", "report": "microsoft-new-future-of-work-2025.pdf", "pages": [18], "answer_contains": ["40%"]}
+{"id": "q26", "question": "What is the projected global market size for generative AI software by 2030?", "unanswerable": true}
+{"id": "q27", "question": "How much extra electricity use or carbon emissions did companies attribute to their AI adoption?", "unanswerable": true}
+{"id": "q28", "question": "How many companies have moved to a four-day working week thanks to AI productivity gains?", "unanswerable": true}
+{"id": "q29", "question": "What does a Microsoft 365 Copilot licence cost per user per month?", "unanswerable": true}
+{"id": "q30", "question": "How many cyberattacks on businesses were carried out using AI agents in 2025?", "unanswerable": true}

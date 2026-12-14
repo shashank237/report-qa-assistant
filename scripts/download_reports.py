@@ -4,6 +4,7 @@ The PDFs are not committed to this repo because their publishers own the
 copyright. Run:  python scripts/download_reports.py
 """
 
+import subprocess
 import urllib.request
 from pathlib import Path
 
@@ -29,5 +30,11 @@ for name, url in REPORTS.items():
         with urllib.request.urlopen(request, timeout=120) as response:
             target.write_bytes(response.read())
         print(f"downloaded {name}")
-    except Exception as error:  # one broken link shouldn't stop the rest
-        print(f"FAILED {name}: {error}  (download it in a browser and save it as data/reports/{name})")
+    except Exception:
+        # Some sites (e.g. microsoft.com) refuse Python's downloader but accept curl.
+        result = subprocess.run(["curl", "-sSfL", "-o", str(target), url], capture_output=True)
+        if result.returncode == 0:
+            print(f"downloaded {name} (with curl)")
+            continue
+        target.unlink(missing_ok=True)
+        print(f"FAILED {name}  (download it in a browser and save it as data/reports/{name})")

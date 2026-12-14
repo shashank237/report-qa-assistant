@@ -65,8 +65,18 @@ def numbers_in(text: str) -> set[str]:
     return {n.replace(",", "") for n in NUMBER.findall(text)}
 
 
+def normalise_markers(raw: str) -> str:
+    """Some models (gpt-oss among them) write citations with CJK brackets,
+    like 【S1】, instead of [S1]. Convert them so they are not lost.
+    Found by the eval: 22 of 30 v1 answers used this style.
+    Also splits lists like [S1, S3] into [S1][S3]."""
+    raw = re.sub(r"【\s*(S\d+)[^】]*】", r"[\1]", raw)
+    return re.sub(r"\[(S\d+(?:\s*,\s*S\d+)+)\]", lambda m: "".join(f"[{s.strip()}]" for s in m.group(1).split(",")), raw)
+
+
 def check_and_number_citations(raw: str, chunks: list[Chunk]) -> Answer:
     """Turn [S#] markers into page footnotes [1], [2] and run the checks."""
+    raw = normalise_markers(raw)
     citations, number_of, invalid, unsupported = [], {}, [], []
 
     def footnote(match: re.Match) -> str:

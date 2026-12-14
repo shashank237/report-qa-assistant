@@ -17,7 +17,7 @@ scores are cheap, repeatable and easy to explain):
 Usage:
   python -m eval.run_eval --retrieval-only               # free, no LLM calls: compares retrievers
   python -m eval.run_eval --prompt v1
-  python -m eval.run_eval --prompt v2
+  python -m eval.run_eval --prompt v2 --retriever tfidf
 """
 
 import argparse
@@ -63,8 +63,8 @@ def evaluate_retrieval(chunks, questions, k):
         print(f"  {kind:<11} {hits}/{len(answerable)} = {hits / len(answerable):.0%}")
 
 
-def evaluate_answers(chunks, questions, prompt, k, pause):
-    qa = ReportQA(chunks)
+def evaluate_answers(chunks, questions, prompt, k, pause, retriever):
+    qa = ReportQA(chunks, retriever=retriever)
     rows = []
     for i, q in enumerate(questions, start=1):
         answer = qa.ask(q["question"], k=k, prompt_version=prompt)
@@ -110,6 +110,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--prompt", default=config.PROMPT_VERSION)
     parser.add_argument("--k", type=int, default=config.TOP_K)
+    parser.add_argument("--retriever", default=config.RETRIEVER, choices=["tfidf", "embeddings"])
     parser.add_argument("--retrieval-only", action="store_true", help="compare retrievers, no LLM calls")
     parser.add_argument("--pause", type=float, default=2.5, help="seconds between LLM calls")
     args = parser.parse_args()
@@ -122,13 +123,13 @@ def main():
         evaluate_retrieval(chunks, questions, args.k)
         return
 
-    rows = evaluate_answers(chunks, questions, args.prompt, args.k, args.pause)
+    rows = evaluate_answers(chunks, questions, args.prompt, args.k, args.pause, args.retriever)
     summary = summarise(rows)
     summary.update(prompt=args.prompt, backend=config.LLM_BACKEND, model=config.LLM_MODEL,
-                   retriever=config.RETRIEVER, k=args.k)
+                   retriever=args.retriever, k=args.k)
     print("\n" + json.dumps(summary, indent=2))
 
-    out = HERE / "results" / f"{config.LLM_BACKEND}_{args.prompt}.json"
+    out = HERE / "results" / f"{config.LLM_BACKEND}_{args.retriever}_{args.prompt}.json"
     out.write_text(json.dumps({"summary": summary, "rows": rows}, indent=2))
     print(f"Saved details to {out}")
 

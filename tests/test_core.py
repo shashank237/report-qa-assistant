@@ -66,3 +66,14 @@ def test_sources_are_numbered_with_report_and_page():
 
 def test_not_found_detection():
     assert check_and_number_citations("The reports provided don't answer this.", []).is_not_found
+
+
+def test_cjk_bracket_citations_are_understood():
+    answer = check_and_number_citations("Revenue grew 12 percent 【S1】.", make_chunks())
+    assert answer.text == "Revenue grew 12 percent [1]."
+    assert answer.citations[0].page == 3
+
+
+def test_comma_separated_citations_are_split():
+    answer = check_and_number_citations("Both grew [S1, S3].", make_chunks())
+    assert answer.text == "Both grew [1][2]."

@@ -1,0 +1,12 @@
+openai>=1.50        # client for Groq and Ollama (OpenAI-compatible APIs)
+anthropic>=2.20     # only needed for the optional Claude backend
+pypdf>=5.0
+numpy>=1.26
+scikit-learn>=1.5
+sentence-transformers>=3.0
+python-dotenv>=1.0
+streamlit>=1.40
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.9
+pytest>=8.0

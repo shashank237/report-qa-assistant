@@ -96,7 +96,11 @@ def check_and_number_citations(raw: str, chunks: list[Chunk]) -> Answer:
         cited = [int(n) for n in CITE.findall(sentence) if 1 <= int(n) <= len(chunks)]
         if not cited:
             continue
-        source_numbers = set().union(*(numbers_in(chunks[n - 1].text) for n in cited))
+        # The model also sees each source's report name and page (e.g. "...-2026.pdf, page 12"),
+        # so numbers from those count as supported too.
+        source_numbers = set().union(
+            *(numbers_in(f"{chunks[n - 1].report} {chunks[n - 1].page} {chunks[n - 1].text}") for n in cited)
+        )
         claim_numbers = numbers_in(CITE.sub("", sentence))
         unsupported += sorted(claim_numbers - source_numbers)
 

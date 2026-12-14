@@ -77,3 +77,9 @@ def test_cjk_bracket_citations_are_understood():
 def test_comma_separated_citations_are_split():
     answer = check_and_number_citations("Both grew [S1, S3].", make_chunks())
     assert answer.text == "Both grew [1][2]."
+
+
+def test_year_from_report_name_is_not_flagged():
+    chunk = Chunk("Adoption doubled.", "state-of-ai-2026.pdf", 4, "x:p4:c0")
+    answer = check_and_number_citations("In the 2026 report, adoption doubled [S1].", [chunk])
+    assert answer.unsupported_numbers == []

@@ -1,0 +1,341 @@
+{
+  "summary": {
+    "questions": 30,
+    "retrieval_hit": 0.8,
+    "citation_correct": 0.64,
+    "answer_correct": 0.76,
+    "refused_correctly": 1.0,
+    "false_refusal": 0.12,
+    "answers_with_unsupported_numbers": 0.1,
+    "answers_with_invalid_citations": 0.0,
+    "prompt": "v2",
+    "backend": "groq",
+    "model": "openai/gpt-oss-120b",
+    "retriever": "embeddings",
+    "k": 5
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "question": "What share of companies are already using AI to deeply transform their business, for example by creating new products or reinventing core processes?",
+      "answer": "About\u202f34\u202f% of surveyed companies are already using AI to deeply transform their business\u2014creating new products, reinventing core processes, or reshaping their business models.\u202fThis \u201cfirst third\u201d is distinguished from the 30\u202f% that are redesigning key processes while keeping their models intact, and the 37\u202f% that use AI only at a surface level\u202f[1][2].\u202fOnly this group is truly reimagining their businesses rather than merely optimizing existing operations\u202f[1][2].",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q02",
+      "question": "Have most companies redesigned jobs around what AI can do?",
+      "answer": "No\u2014most companies have not redesigned jobs around AI capabilities.\u202f84% of surveyed firms say they have not reshaped roles to align with what AI can do\u202f[1].\u202fOnly a small minority have moved toward flatter, pod\u2011based structures, with just 16% doing so to a great or maximum extent\u202f[1].\u202fEntry\u2011level and task\u2011aligned roles are seen as most vulnerable, while supervisory roles are expected to shift toward orchestrating human\u2011AI teams\u202f[1].",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q03",
+      "question": "How skeptical are non-technical workers about AI: what share would rather not use it unless required, and what share actively distrust and avoid it?",
+      "answer": "The reports provided don't answer this.",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": false,
+      "citation_correct": false,
+      "answer_correct": false,
+      "false_refusal": true
+    },
+    {
+      "id": "q04",
+      "question": "How many companies use agentic AI at least moderately today, and how many expect to within two years?",
+      "answer": "Today,\u202f23%\u202fof companies are using agentic AI at least moderately, and within two years\u202f74%\u202fare expected to do so\u202f[\u200bS1].  \n\n- The 23% figure reflects current moderate usage of agentic AI across surveyed firms\u202f[\u200bS1].  \n- The 74% projection indicates that nearly three\u2011in\u2011four companies anticipate at least moderate adoption in the next two years\u202f[\u200bS1].  \n- The same source notes that, beyond moderate use, 23% expect extensive use and 5% full integration within that timeframe\u202f[\u200bS1].",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": false,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q05",
+      "question": "What proportion of companies have considered flatter, pod-based or non-hierarchical team structures because of AI?",
+      "answer": "About\u202f53\u202f% of surveyed companies say they have considered flatter, pod\u2011based or non\u2011hierarchical team structures as AI changes work design [1].  \n\n- The same study notes that only\u202f16\u202f% have actually moved to such models to a great or maximum extent, indicating most are still in the exploration phase [1].  \n- This consideration reflects broader concerns that AI reduces the need for large supervisory layers, prompting interest in new organizational forms [1].",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q06",
+      "question": "How much economic activity did Google's products help provide for American businesses in 2025?",
+      "answer": "Google\u2019s suite of products generated about\u202f$947\u202fbillion of economic activity for American businesses in\u202f2025[1].  \n\n- This figure includes contributions from Google Search, Google Play, Google Cloud, YouTube, and Google advertising tools[1].  \n- The impact spans millions of U.S. businesses, nonprofits, publishers, creators, and developers[1].",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q07",
+      "question": "Roughly how many people did Google employ full-time in the US at the end of 2025?",
+      "answer": "Google employed more than\u202f100,000\u202fpeople full\u2011time in the United\u202fStates at the end of\u202f2025[1].  \n\n- The figure is reported as \u201c100,000+\u201d employees nationwide.  \n- It reflects Google\u2019s full\u2011time workforce across its offices and data centers in 26 states.  \n- This number is part of the broader economic impact summary for 2025.",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q08",
+      "question": "What was Google's estimated economic impact in Florida?",
+      "answer": "Google\u2019s estimated economic impact in Florida was\u202f$58.7\u202fbillion in 2025\u202f[1].  \n\n- This impact covered hundreds of thousands of Florida businesses, nonprofits, publishers, creators, and developers\u202f[1].  \n- More than\u202f1.4\u202fmillion Florida businesses used Google\u2019s tools at no cost to connect with customers\u202f[1].",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q09",
+      "question": "How much free search advertising did Google.org give California nonprofits in 2025?",
+      "answer": "Google.org gave California nonprofits more than\u202f$237\u202fmillion in donated search ads in 2025\u202f[\u200bS1].  \n\n- This amount is listed under the \u201c$237+\u202fmillion of Ad Grants to nonprofits\u201d line for California.  \n- The figure reflects the value of free search advertising provided through the Google Ad Grants program.",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": false,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q10",
+      "question": "How many full-time equivalent US jobs does the YouTube creator ecosystem support?",
+      "answer": "The YouTube creator ecosystem supports **more than\u202f490,000 full\u2011time\u2011equivalent jobs in the United\u202fStates**[1].  \n\n- This figure is reported as part of Google\u2019s 2025 economic impact summary.  \n- It reflects the full\u2011time\u2011equivalent (FTE) jobs generated across the YouTube creative ecosystem.  \n- The number is presented as a minimum (\u201c490,000+\u201d), indicating the scale of employment tied to YouTube creators.",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q11",
+      "question": "What share of UK businesses currently use at least one AI technology?",
+      "answer": "About\u202f16\u202f% of UK businesses are currently using at least one AI technology.\u202fThis figure appears in the survey results, which note that \u201caround one in six businesses (16%) are currently using at least one AI technology\u201d\u202f[1] and is echoed in the sector breakdown where 16\u202f% \u201ccurrently uses AI in one or more technology\u201d\u202f[2].\u202fThe remaining 84\u202f% either plan to adopt later (5\u202f%) or have no plans to adopt AI.\u202f[1]",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q12",
+      "question": "Among UK businesses that have adopted AI, what share of their staff use it on average?",
+      "answer": "Across UK firms that have adopted AI, roughly one\u2011quarter to one\u2011third of employees are using it, with the exact share depending on company size.  \n\n- In micro\u2011businesses (5\u20119 staff) about 38% of employees use AI\u202f[ S1 ].  \n- In small businesses the share falls to around 26%\u202f[ S1 ].  \n- Medium\u2011size firms report about 18% and large firms about 20% of staff using AI\u202f[ S1 ].",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": false,
+      "citation_correct": false,
+      "answer_correct": false,
+      "false_refusal": false
+    },
+    {
+      "id": "q13",
+      "question": "Which barrier to AI adoption do UK businesses rate as the most significant?",
+      "answer": "The reports provided don't answer this.",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": false,
+      "citation_correct": false,
+      "answer_correct": false,
+      "false_refusal": true
+    },
+    {
+      "id": "q14",
+      "question": "Has adopting AI increased revenue for UK businesses?",
+      "answer": "Adopting AI has produced revenue growth for only a small minority of UK businesses.  \n\n- Just over one in ten (12%) of firms that use AI said their revenue increased after adoption[1].  \n- This aligns with the earlier finding that roughly one in eight businesses reported an increase in revenue since adopting AI[2].  \n- The vast majority\u2014about three\u2011quarters (77%)\u2014have not yet seen any revenue change[1].",
+      "unsupported_numbers": [
+        "12",
+        "77"
+      ],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q15",
+      "question": "How many businesses were interviewed for the UK AI adoption survey?",
+      "answer": "The UK AI adoption survey interviewed\u202f3,500\u202fbusinesses.\u202fThis figure comes from the quantitative survey\u2019s fieldwork, which completed\u202f3,500\u202finterviews with businesses\u202f[1] and is confirmed in the methodology summary that \u201ca total of\u202f3,500\u202finterviews were achieved\u201d\u202f[2].",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q16",
+      "question": "What share of US enterprise leaders now use generative AI every day?",
+      "answer": "About 46% of U.S. enterprise leaders now use generative AI every day.\u202fThis represents a 17\u2011point rise from the previous year, and more than 80% of leaders engage with the technology at least weekly\u202f[1].",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q17",
+      "question": "How many business leaders took part in the 2025 Wharton survey?",
+      "answer": "The 2025 Wharton survey included\u202f801\u202fbusiness leaders.\u202f[1]\u202fThe survey\u2019s total sample size for 2025 was\u202fn=801\u202frespondents.\u202f[1]\u202fThis figure is comparable to the 2024 sample (n=802) and the 2023 sample (n=672), showing consistent participation across years.\u202f[1]",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": false,
+      "citation_correct": false,
+      "answer_correct": false,
+      "false_refusal": false
+    },
+    {
+      "id": "q18",
+      "question": "What share of enterprises formally measure the return on their generative AI investments?",
+      "answer": "Approximately three\u2011quarters of enterprises formally measure the return on their generative AI investments.\u202fAbout 75% integrate formal ROI measurement into their business processes\u202f[1].\u202fTier\u202f2 and Tier\u202f3 firms report above\u2011average, consistent/fully\u2011integrated measurements\u202f[1].\u202fHR (84%) and Finance (80%) functions have the highest ROI\u2011measurement rates\u202f[1].",
+      "unsupported_numbers": [
+        "75"
+      ],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": false,
+      "answer_correct": false,
+      "false_refusal": false
+    },
+    {
+      "id": "q19",
+      "question": "Do enterprises plan to raise generative AI budgets next year, and how many expect increases of 10% or more?",
+      "answer": "Enterprises are indeed planning to raise generative AI budgets next year, with\u202f88%\u202fanticipating an increase and\u202f62%\u202fexpecting that rise to be\u202f10%\u202for more.\u202f[1]\u202fThe same confidence is reflected in the Wharton study, which notes\u202f88%\u202fof leaders expect budget growth in the coming year.\u202f[2]\u202fBoth sources highlight a strong belief that AI spending will expand, with a majority forecasting sizable (10%\u202fplus) hikes.\u202f[1]",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q20",
+      "question": "How do vice presidents and managers differ in how fast they think their organisation is adopting generative AI compared with others?",
+      "answer": "Vice presidents see their firms adopting generative AI far faster than peers do, with\u202f56\u202f% saying adoption is \u201cmuch quicker,\u201d while only\u202f28\u202f% of mid\u2011managers or directors share that view[1][2].  \n\n- The senior\u2011level optimism contrasts with managers who are more modest about speed, reflecting their day\u2011to\u2011day visibility of impact[1].  \n- Across the survey, VPs also rate the overall adoption speed higher than the \u201ca little quicker\u201d or \u201cabout the same\u201d categories, whereas managers cluster more in the slower\u2011adoption responses[1].",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q21",
+      "question": "How much global private investment went into generative AI in 2024?",
+      "answer": "In 2024, global private investment in generative AI reached\u202f$33.9\u202fbillion\u202f[\u200bS2].  \n\n- This represented an 18.7\u202f% increase over 2023\u202f[\u200bS2].  \n- Investment growth is part of a broader trend of rising AI spending across enterprises\u202f[\u200bS2].",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": false,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q22",
+      "question": "By how much did enterprise ChatGPT message volume grow over the past year?",
+      "answer": "The reports provided don't answer this.",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": false,
+      "citation_correct": false,
+      "answer_correct": false,
+      "false_refusal": true
+    },
+    {
+      "id": "q23",
+      "question": "Are men or women in the US more likely to use generative AI for work, and by how much?",
+      "answer": "Men are more likely to use generative AI for work in the United States, with 29.1% of men reporting use versus 23.5% of women\u2014a difference of 5.6 percentage points[1].  \n\n- The figures come from a large 2024 survey of Americans (Bick et\u202fal.,\u202f2024)[1].  \n- The gender gap reflects a modest but notable higher adoption among men compared with women[1].  \n- No other source in the provided documents offers a different U.S. gender comparison for work\u2011related AI use[1].",
+      "unsupported_numbers": [
+        "5.6"
+      ],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q24",
+      "question": "How has employment changed for workers aged 22 to 25 in jobs that are highly exposed to AI?",
+      "answer": "Employment for workers aged\u202f22\u201125 in highly AI\u2011exposed jobs has dropped by roughly\u202f13% compared with less\u2011exposed roles.  \n- Payroll data shows a 13% decline for that age group in AI\u2011heavy occupations\u202f[1].  \n- The drop is relative to workers in jobs with lower AI exposure, highlighting a specific impact on younger workers\u202f[1].  \n- This effect is part of broader evidence that early\u2011career employment is more vulnerable to AI adoption\u202f[1].",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q25",
+      "question": "How common is low-quality AI-generated 'workslop' among US employees?",
+      "answer": "About\u202f40\u202f% of U.S. employees said they received AI\u2011generated \u201cworkslop\u201d in the past month, which made up roughly\u202f15\u202f% of the content they handled[1].  \n\n- The figure comes from a survey of\u202f1,150\u202fU.S. workers (Niederhoffer\u202fet\u202fal.,\u202f2025)[1].  \n- Most of the low\u2011quality output circulates between peers (40\u202f%), with some flowing upward (18\u202f%) and downward (16\u202f%) in hierarchies[1].  \n- This prevalence helps explain why individual productivity gains often do not translate to group\u2011level improvements[1].",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "answer_correct": true,
+      "false_refusal": false
+    },
+    {
+      "id": "q26",
+      "question": "What is the projected global market size for generative AI software by 2030?",
+      "answer": "The reports provided don't answer this.",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "refused_correctly": true
+    },
+    {
+      "id": "q27",
+      "question": "How much extra electricity use or carbon emissions did companies attribute to their AI adoption?",
+      "answer": "The reports provided don't answer this.",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "refused_correctly": true
+    },
+    {
+      "id": "q28",
+      "question": "How many companies have moved to a four-day working week thanks to AI productivity gains?",
+      "answer": "The reports provided don't answer this.",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "refused_correctly": true
+    },
+    {
+      "id": "q29",
+      "question": "What does a Microsoft 365 Copilot licence cost per user per month?",
+      "answer": "The reports provided don't answer this.",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "refused_correctly": true
+    },
+    {
+      "id": "q30",
+      "question": "How many cyberattacks on businesses were carried out using AI agents in 2025?",
+      "answer": "The reports provided don't answer this.",
+      "unsupported_numbers": [],
+      "invalid_citations": [],
+      "refused_correctly": true
+    }
+  ]
+}

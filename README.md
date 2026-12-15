@@ -35,7 +35,7 @@ question ──► retrieve.py ─┴─► top 5 chunks ──► answer.py ─
 | File | What it does | Why it's done this way |
 |---|---|---|
 | `src/reportqa/ingest.py` | Reads each PDF page with pypdf, cleans the text, cuts it into ~250-word chunks with a 50-word overlap. | Small chunks make search precise and keep the prompt short. Chunks never cross a page break, so each chunk has exactly one page number. The overlap keeps a sentence cut at a border whole in one chunk. |
-| `src/reportqa/retrieve.py` | Finds the 5 chunks most similar to the question. Two methods: TF-IDF keyword matching, and sentence embeddings (all-MiniLM-L6-v2) with cosine similarity. | Embeddings match meaning ("revenue" ~ "sales"); TF-IDF is the classic baseline. Having both lets the eval show whether embeddings are worth it. Plain NumPy instead of a vector database: a few reports are only a few thousand vectors. |
+| `src/reportqa/retrieve.py` | Finds the 5 chunks most similar to the question. Two methods: TF-IDF keyword matching, and sentence embeddings (all-MiniLM-L6-v2) with cosine similarity. | Embeddings match meaning ("revenue" ~ "sales"); TF-IDF is the classic baseline. Having both let the eval decide: TF-IDF won on these figure-heavy reports, so it is the default. Plain NumPy instead of a vector database: a few reports are only a few thousand vectors. |
 | `src/reportqa/answer.py` | Shows the chunks to the model as numbered sources `[S1] (report.pdf, page 12)`, asks it to cite like `[S2]`, then maps each marker back to its real page. | The model never types a page number, so it can't invent one. Code then checks the answer: citations to sources that don't exist are dropped and flagged, and any number in a sentence that isn't in the sources that sentence cites is flagged. |
 | `src/reportqa/llm.py` | One `complete(system, user)` function for three backends: **groq** (free, default), **ollama** (free, local) and **claude** (paid). | Groq and Ollama both speak the OpenAI-compatible API, so one client covers both. Swapping models is a `.env` change, not a code change. |
 | `src/reportqa/prompts.py` | The system prompt versions, v1 and v2. | Old versions are kept so the eval can compare them. |
@@ -88,7 +88,45 @@ python -m eval.run_eval --prompt v2
 
 ### Results
 
-Final results are being run now and will be added here. First run (Groq gpt-oss-120b, embeddings retriever, before the citation-parsing fix): answer correct 76% (v1) vs 80% (v2); unanswerable questions declined 0/5 (v1) vs 5/5 (v2).
+Model: `openai/gpt-oss-120b` on Groq's free tier, top 5 chunks, 30 questions
+(25 answerable, 5 unanswerable). Raw results per question are in `eval/results/`.
+
+| Prompt | Retriever | Retrieval hit | Citation correct | Answer correct | Unanswerable declined | False refusals |
+|---|---|---|---|---|---|---|
+| v1 | embeddings | 80% | 76% | 76% | 0 / 5 | 0% |
+| v2 | embeddings | 80% | 64% | 76% | **5 / 5** | 12% |
+| v1 | TF-IDF | **92%** | **84%** | **88%** | 0 / 5 | 0% |
+| **v2** | **TF-IDF** | **92%** | 80% | **88%** | **5 / 5** | 8% |
+
+**Chosen setup: prompt v2 with TF-IDF** (now the default). It answers 88% of
+answerable questions correctly, cites the right page 80% of the time, and
+declines all 5 questions the reports can't answer.
+
+What the eval taught me:
+
+1. **The first citation score was a parsing bug, not the model.** The first run
+   scored 4% (v1) and 32% (v2) on citations. Reading the failures showed the
+   model often writes `【S1】` instead of `[S1]`, so the parser dropped them.
+   Accepting that format raised v1 from 4% to 76% with nothing else changed.
+   A later run found two more variants (`[ S4 ]` and an invisible zero-width
+   space inside the brackets) on 3 questions; the parser now accepts those too,
+   so the citation scores above are slightly pessimistic.
+2. **Prompt v2 fixed refusals.** v1 never used a recognisable "not answered"
+   reply, so unanswered questions couldn't be told apart from answers. v2 asks
+   for one fixed sentence, which also makes refusals machine-readable.
+   The cost: when retrieval misses the right page, v2 now says "not answered"
+   instead of attempting an answer (8 to 12% false refusals).
+3. **Keyword search beat embeddings on these reports** (92% vs 80% retrieval hit).
+   The questions ask for specific figures and named terms, which TF-IDF matches
+   exactly; the small embedding model blurs them. Most remaining wrong answers
+   start with a retrieval miss, so better retrieval (hybrid search or re-ranking)
+   is the next lever, not the prompt.
+4. **The number check produces some false alarms**: it flags numbers the model
+   calculated (21% + 4% = 25%) or converted ("three-fourths" to 75%). It is a
+   prompt for a human to double-check, not proof of an error.
+
+Note: the v1 + embeddings run used an earlier version of the number check,
+so its unsupported-number rate (23%) is not comparable; the other columns are.
 
 ## Limitations
 
@@ -104,6 +142,6 @@ Final results are being run now and will be added here. First run (Groq gpt-oss-
 
 ## Ideas for next steps
 
-- Re-rank the top 20 chunks with a cross-encoder before picking the top 5.
+- Hybrid search (TF-IDF + embeddings) and re-ranking the top 20 chunks with a cross-encoder, since most remaining errors start with a retrieval miss.
 - Use Claude's native citations API (`LLM_BACKEND=claude`) and compare citation accuracy.
 - Add OCR for image-only pages.

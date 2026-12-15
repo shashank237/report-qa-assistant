@@ -83,3 +83,8 @@ def test_year_from_report_name_is_not_flagged():
     chunk = Chunk("Adoption doubled.", "state-of-ai-2026.pdf", 4, "x:p4:c0")
     answer = check_and_number_citations("In the 2026 report, adoption doubled [S1].", [chunk])
     assert answer.unsupported_numbers == []
+
+
+def test_spaces_and_zero_width_characters_in_citations():
+    answer = check_and_number_citations("A [ S1 ]. B [\u200bS3\u200b].", make_chunks())
+    assert answer.text == "A [1]. B [2]."

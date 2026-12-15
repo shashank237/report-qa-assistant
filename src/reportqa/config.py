@@ -21,7 +21,7 @@ DEFAULT_MODELS = {
 }
 LLM_MODEL = os.getenv("LLM_MODEL") or DEFAULT_MODELS.get(LLM_BACKEND, "")
 
-RETRIEVER = os.getenv("RETRIEVER", "embeddings")  # "embeddings" or "tfidf"
+RETRIEVER = os.getenv("RETRIEVER", "tfidf")  # "tfidf" (won the eval) or "embeddings"
 TOP_K = int(os.getenv("TOP_K", "5"))
 
 # Which system prompt version to use (see prompts.py). The eval compares them.

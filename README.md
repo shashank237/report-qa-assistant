@@ -9,7 +9,22 @@ It runs for free: the default language model is an open model on
 [Groq's free API tier](https://console.groq.com), and everything else
 (PDF reading, search, the web page) runs on your own computer.
 
-<!-- Add a screenshot here: docs/screenshot.png -->
+**Results at a glance** (30-question test set, 5 public reports, free model):
+
+| Answers correct | Right page cited | "Not in the report" handled | Cost |
+|---|---|---|---|
+| **88%** | **80%** | **5 / 5** declined (first prompt: 0 / 5) | **$0** |
+
+**Built with:** Python, pypdf, scikit-learn (TF-IDF), sentence-transformers,
+NumPy, Groq API (gpt-oss-120b) via the OpenAI-compatible client, optional
+Anthropic and Ollama backends, Streamlit, FastAPI, pytest.
+
+**What it shows:** retrieval-augmented generation (RAG) from scratch without a
+framework, citations verified in code rather than trusted, a reproducible
+evaluation that drove the design decisions, and a simple UI and API for
+non-technical users and other tools.
+
+<!-- Screenshot: run `streamlit run app.py`, ask a question, save as docs/screenshot.png, then replace this line with ![Screenshot](docs/screenshot.png) -->
 
 ## What it does
 
@@ -47,7 +62,7 @@ question ──► retrieve.py ─┴─► top 5 chunks ──► answer.py ─
 
 ```bash
 git clone https://github.com/shashank237/report-qa-assistant
-cd report-qa-assistant
+cd report-qa-assistant          # Python 3.10+
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
